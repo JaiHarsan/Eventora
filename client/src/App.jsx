@@ -8,6 +8,7 @@ import Favorites from "@/pages/Favorites";
 import Settings from "@/pages/Settings";
 import EventRegistration from "@/pages/EventRegistration";
 import NotFound from "@/pages/NotFound";
+import Audience from "@/component/Audience";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           </Route>
 
           <Route path="/register" element={<EventRegistration />} />
+          <Route path="/audience" element = {<Audience/>}/>
           {/* <Route path="*" element={<NotFound />} /> */}
         </Routes>
       </BrowserRouter>

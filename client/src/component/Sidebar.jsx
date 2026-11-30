@@ -46,6 +46,10 @@ export const Sidebar = ({ isOpen, onClose }) => {
           <NavLink to="/register" onClick={onClose} className={linkClass}>
             Register Event
           </NavLink>
+
+          <NavLink to="/audience" onClick={onClose} className={linkClass}>
+          Audience
+          </NavLink>
         </nav>
       </aside>
     </>
