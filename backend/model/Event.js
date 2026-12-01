@@ -18,6 +18,11 @@ const eventSchema = new mongoose.Schema({
         require : true,
         min : 18,
         max : 60,
+    },
+    event : {
+        type : String,
+        require : true,
+        trim : true
     }
 })
 
