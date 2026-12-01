@@ -1,30 +1,51 @@
+
 import mongoose from "mongoose";
 
 const eventSchema = new mongoose.Schema({
-    name : {
-        type : String,
-        require : true,
-        trim : true
-    },
-    email : {
-        type : String,
-        require : true,
-        unique : true,
-        trim : true,
-        lowercase : true
-    },
-    age : {
-        type : Number,
-        require : true,
-        min : 18,
-        max : 60,
-    },
-    event : {
-        type : String,
-        require : true,
-        trim : true
-    }
-})
 
-const Event = mongoose.model("Event",eventSchema);
+    title: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    description: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    category: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    date: {
+        type: Date,
+        required: true
+    },
+
+    location: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    price: {
+        type: Number,
+        required: true,
+        min: 0
+    },
+
+    capacity: {
+        type: Number,
+        required: true,
+        min: 1
+    }
+
+}, { timestamps: true });
+
+const Event = mongoose.model("Event", eventSchema);
+
 export default Event;
