@@ -42,6 +42,14 @@ const eventSchema = new mongoose.Schema({
         type: Number,
         required: true,
         min: 1
+    },
+    imageUrl : {
+        type : String,
+        default : ""
+    },
+    imagePublicId : {
+        type : String,
+        default : ""
     }
 
 }, { timestamps: true });

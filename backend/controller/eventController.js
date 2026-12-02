@@ -1,6 +1,9 @@
 
 import mongoose from "mongoose";
 import Event from "../model/Event.js";
+import cloudinary from "../config/cloudinary.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+
 
 // Get all events
 export const getEvents = async (req, res) => {
@@ -14,28 +17,50 @@ export const getEvents = async (req, res) => {
 };
 
 // Add event
+
 export const addEvents = async (req, res) => {
     try {
-        const { title, description, category, date, location, price, capacity } = req.body;
+        let imageUrl = "";
+        let imagePublicId = "";
+
+        if (req.file) {
+            const result = await uploadToCloudinary(req.file.buffer);
+
+            imageUrl = result.secure_url;
+            imagePublicId = result.public_id;
+        }
 
         const event = await Event.create({
-            title,
-            description,
-            category,
-            date,
-            location,
-            price,
-            capacity
+            title: req.body.title,
+            description: req.body.description,
+            category: req.body.category,
+            date: req.body.date,
+            location: req.body.location,
+            price: req.body.price,
+            capacity: req.body.capacity,
+            imageUrl: imageUrl,
+            imagePublicId: imagePublicId
         });
 
-        res.status(201).json({
-            message: "Event created successfully",
-            data: event
-        });
+        if (!event) {
+            return res.status(400).json({
+                message: "Failed to create event"
+            });
+        } else {
+            return res.status(201).json({
+                message: "Event created successfully",
+                data: event
+            });
+        }
+
     } catch (error) {
-        res.status(400).json({ message: error.message });
+        return res.status(500).json({
+            message: error.message
+        });
     }
 };
+
+
 
 // Get one event
 export const getOneEvents = async (req, res) => {
