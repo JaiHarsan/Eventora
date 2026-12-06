@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 
 export const Sidebar = ({ isOpen, onClose }) => {
@@ -48,7 +49,11 @@ export const Sidebar = ({ isOpen, onClose }) => {
           </NavLink>
 
           <NavLink to="/audience" onClick={onClose} className={linkClass}>
-          Audience
+            Audience
+          </NavLink>
+
+          <NavLink to="/ai-summarizer" onClick={onClose} className={linkClass}>
+            AI Assistance
           </NavLink>
         </nav>
       </aside>

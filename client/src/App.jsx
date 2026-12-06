@@ -11,6 +11,7 @@ import EventRegistration from "@/pages/EventRegistration";
 import Login from "@/pages/Login";
 import NotFound from "@/pages/NotFound";
 import Signup from "@/pages/Signup";
+import TaskSummarizer from "./pages/TaskSummarizer";
 
 function App() {
   return (
@@ -33,6 +34,8 @@ function App() {
 
           {/* <Route path="*" element={<NotFound />} /> */}
           <Route path="/signup" element={<Signup />} />
+
+          <Route path="/ai-summarizer" element={<TaskSummarizer />} />
         </Routes>
       </BrowserRouter>
     </ErrorBoundary>
