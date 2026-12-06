@@ -24,8 +24,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
         }`}
       >
         <nav className="space-y-1">
-          <NavLink to="/" end onClick={onClose} className={linkClass}>
-            Dashboard
+          <NavLink to="/dashboard" onClick={onClose} className={linkClass}>
+              Dashboard
           </NavLink>
 
           <NavLink to="/explore" onClick={onClose} className={linkClass}>

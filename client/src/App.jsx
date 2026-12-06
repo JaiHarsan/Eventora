@@ -1,7 +1,10 @@
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+
 import ErrorBoundary from "@/component/ErrorBoundary";
 import MainLayout from "@/component/MainLayout";
+
+import LandingPage from "@/pages/LandingPage";
 import Dashboard from "@/pages/Dashboard";
 import ExploreEvents from "@/pages/ExploreEvents";
 import MyEvents from "@/pages/MyEvents";
@@ -9,37 +12,41 @@ import Favorites from "@/pages/Favorites";
 import Settings from "@/pages/Settings";
 import EventRegistration from "@/pages/EventRegistration";
 import Login from "@/pages/Login";
-import NotFound from "@/pages/NotFound";
 import Signup from "@/pages/Signup";
-import TaskSummarizer from "./pages/TaskSummarizer";
+import TaskSummarizer from "@/pages/TaskSummarizer";
+import NotFound from "@/pages/NotFound";
 
 function App() {
-  return (
-    <ErrorBoundary>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/explore" element={<ExploreEvents />} />
-            <Route path="/my-events" element={<MyEvents />} />
-            <Route path="/favorites" element={<Favorites />} />
-            <Route path="/settings" element={<Settings />} />
-          </Route>
+    return (
+        <ErrorBoundary>
+            <BrowserRouter>
+                <Routes>
 
-          {/* Event registration */}
-          <Route path="/register" element={<EventRegistration />} />
+                    {/* Public Landing Page */}
+                    <Route path="/" element={<LandingPage />} />
 
-          {/* User login */}
-          <Route path="/login" element={<Login />} />
+                    {/* Application Dashboard and Pages */}
+                    <Route element={<MainLayout />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/explore" element={<ExploreEvents />} />
+                        <Route path="/my-events" element={<MyEvents />} />
+                        <Route path="/favorites" element={<Favorites />} />
+                        <Route path="/settings" element={<Settings />} />
+                    </Route>
 
-          {/* <Route path="*" element={<NotFound />} /> */}
-          <Route path="/signup" element={<Signup />} />
+                    {/* Other Pages */}
+                    <Route path="/register" element={<EventRegistration />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<Signup />} />
+                    <Route path="/ai-summarizer" element={<TaskSummarizer />} />
 
-          <Route path="/ai-summarizer" element={<TaskSummarizer />} />
-        </Routes>
-      </BrowserRouter>
-    </ErrorBoundary>
-  );
+                    {/* Not Found */}
+                    <Route path="*" element={<NotFound />} />
+
+                </Routes>
+            </BrowserRouter>
+        </ErrorBoundary>
+    );
 }
 
 export default App;
