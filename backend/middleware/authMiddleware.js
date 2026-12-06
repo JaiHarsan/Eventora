@@ -1,5 +1,7 @@
+
 import jwt from "jsonwebtoken";
 
+// Authentication middleware
 const authMiddleware = (req, res, next) => {
     try {
         // Get token from cookie
@@ -17,7 +19,7 @@ const authMiddleware = (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        // Store decoded user details in request
+        // Store decoded user details
         req.user = decoded;
 
         next();
@@ -27,6 +29,24 @@ const authMiddleware = (req, res, next) => {
             message: "Invalid or expired token"
         });
     }
+};
+
+// Authorization middleware
+export const adminOnly = (req, res, next) => {
+
+    if (!req.user) {
+        return res.status(401).json({
+            message: "Please login first"
+        });
+    }
+
+    if (req.user.role !== "admin") {
+        return res.status(403).json({
+            message: "Access denied. Admin privileges required."
+        });
+    }
+
+    next();
 };
 
 export default authMiddleware;

@@ -33,7 +33,7 @@ export const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
-            role: "user"
+            role: "admin"
         });
 
         return res.status(201).json({
