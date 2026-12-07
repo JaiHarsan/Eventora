@@ -52,60 +52,71 @@ function Signup() {
     };
 
     return (
-        <div className="flex min-h-[80vh] items-center justify-center bg-gray-50 px-4">
-            <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+        <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
 
-                <h1 className="mb-2 text-center text-3xl font-bold text-green-600">
+            <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
+
+                <Link
+                    to="/"
+                    className="mb-8 block text-center text-3xl font-bold text-blue-600"
+                >
+                    Eventora<span className="text-slate-900">.</span>
+                </Link>
+
+                <h1 className="mb-2 text-center text-3xl font-bold text-slate-900">
                     Create Account
                 </h1>
 
-                <p className="mb-6 text-center text-gray-500">
-                    Join Eventora and explore events
+                <p className="mb-8 text-center text-sm text-slate-500">
+                    Join Eventora and explore exciting events.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-5">
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">
+                        <label className="mb-2 block text-sm font-medium text-slate-700">
                             Full Name
                         </label>
+
                         <input
                             type="text"
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
                             placeholder="Enter your name"
-                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-green-500"
+                            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                             required
                         />
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">
+                        <label className="mb-2 block text-sm font-medium text-slate-700">
                             Email Address
                         </label>
+
                         <input
                             type="email"
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
                             placeholder="Enter your email"
-                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-green-500"
+                            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                             required
                         />
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">
+                        <label className="mb-2 block text-sm font-medium text-slate-700">
                             Password
                         </label>
+
                         <input
                             type="password"
                             name="password"
                             value={formData.password}
                             onChange={handleChange}
                             placeholder="Create a password"
-                            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-green-500"
+                            className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                             required
                         />
                     </div>
@@ -113,7 +124,7 @@ function Signup() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full rounded-lg bg-green-600 py-3 font-semibold text-white hover:bg-green-700 disabled:opacity-50"
+                        className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {loading ? "Creating Account..." : "Sign Up"}
                     </button>
@@ -121,16 +132,16 @@ function Signup() {
                 </form>
 
                 {message && (
-                    <p className="mt-4 text-center text-sm text-green-600">
+                    <p className="mt-4 rounded-lg bg-blue-50 p-3 text-center text-sm text-blue-700">
                         {message}
                     </p>
                 )}
 
-                <p className="mt-6 text-center text-sm text-gray-600">
+                <p className="mt-6 text-center text-sm text-slate-600">
                     Already have an account?{" "}
                     <Link
                         to="/login"
-                        className="font-semibold text-green-600 hover:underline"
+                        className="font-semibold text-blue-600 hover:text-blue-800"
                     >
                         Login
                     </Link>

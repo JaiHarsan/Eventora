@@ -1,23 +1,39 @@
+
 import { Link } from "react-router-dom";
 
 export const EventCard = ({ event }) => {
-  if (!event) return null;
+    if (!event) return null;
 
-  return (
-    <div className="border border-gray-200 bg-white p-4">
-      <p className="text-xs font-medium text-green-700">{event.category}</p>
-      <h3 className="mt-1 text-base font-semibold text-black">{event.title}</h3>
-      <p className="mt-2 text-sm text-gray-700">{event.date}</p>
-      <p className="text-sm text-gray-700">{event.location}</p>
+    return (
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
 
-      <div className="mt-4">
-        <Link
-          to="/register"
-          className="inline-block bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700"
-        >
-          Register
-        </Link>
-      </div>
-    </div>
-  );
+            <div className="h-2 bg-gradient-to-r from-blue-600 to-violet-600" />
+
+            <div className="p-5">
+
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                    {event.category}
+                </span>
+
+                <h3 className="mt-3 text-lg font-bold text-slate-900">
+                    {event.title}
+                </h3>
+
+                <div className="mt-3 space-y-2 text-sm text-slate-600">
+                    <p>📅 {event.date}</p>
+                    <p>📍 {event.location}</p>
+                </div>
+
+                <div className="mt-5">
+                    <Link
+                        to="/register"
+                        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    >
+                        Register Now
+                    </Link>
+                </div>
+
+            </div>
+        </div>
+    );
 };
