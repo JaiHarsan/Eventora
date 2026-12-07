@@ -1,39 +1,52 @@
+
 import User from "../model/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import logger from "../utils/logger.js";
 
 // Register User
 export const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // Validate input
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Name, email and password are required"
             });
         }
 
-        // Check whether user already exists
+        const normalizedEmail = email.toLowerCase().trim();
+
         const existingUser = await User.findOne({
-            email: email.toLowerCase().trim()
+            email: normalizedEmail
         });
 
         if (existingUser) {
+            logger.warn("user.registration.duplicate", {
+                action: "USER_REGISTRATION_DUPLICATE",
+                email: normalizedEmail,
+                ip: req.ip
+            });
+
             return res.status(409).json({
                 message: "Email already registered"
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create user
         const user = await User.create({
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPassword,
             role: "admin"
+        });
+
+        logger.info("user.registered", {
+            action: "USER_REGISTERED",
+            userId: user._id,
+            email: user.email,
+            ip: req.ip
         });
 
         return res.status(201).json({
@@ -47,10 +60,14 @@ export const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Registration Error:", error);
+        logger.error("user.registration.failed", {
+            action: "USER_REGISTRATION_FAILED",
+            error: error.message,
+            ip: req.ip
+        });
 
         return res.status(500).json({
-            message: error.message
+            message: "Registration failed"
         });
     }
 };
@@ -61,31 +78,51 @@ export const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Validate input
         if (!email || !password) {
             return res.status(400).json({
                 message: "Email and password are required"
             });
         }
 
-        // Find user
+        if (!process.env.JWT_SECRET) {
+            logger.error("JWT_SECRET is missing");
+
+            return res.status(500).json({
+                message: "Server authentication configuration error"
+            });
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+
         const user = await User.findOne({
-            email: email.toLowerCase().trim()
+            email: normalizedEmail
         });
 
         if (!user) {
+            logger.warn("user.login.failed", {
+                action: "USER_LOGIN_FAILED",
+                email: normalizedEmail,
+                ip: req.ip
+            });
+
             return res.status(401).json({
                 message: "Invalid email or password"
             });
         }
 
-        // Compare password
         const isMatch = await bcrypt.compare(
             password,
             user.password
         );
 
         if (!isMatch) {
+            logger.warn("user.login.failed", {
+                action: "USER_LOGIN_FAILED",
+                userId: user._id,
+                email: user.email,
+                ip: req.ip
+            });
+
             return res.status(401).json({
                 message: "Invalid email or password"
             });
@@ -94,7 +131,7 @@ export const loginUser = async (req, res) => {
         // Generate JWT token
         const token = jwt.sign(
             {
-                id: user._id,
+                id: user._id.toString(),
                 name: user.name,
                 role: user.role
             },
@@ -104,13 +141,20 @@ export const loginUser = async (req, res) => {
             }
         );
 
-        // Store token in HTTP-only cookie
+        // Store JWT in HTTP-only cookie
         res.cookie("token", token, {
             httpOnly: true,
             secure: false,
             sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000,
             path: "/"
+        });
+
+        logger.info("user.login.success", {
+            action: "USER_LOGIN_SUCCESS",
+            userId: user._id,
+            email: user.email,
+            ip: req.ip
         });
 
         return res.status(200).json({
@@ -124,7 +168,11 @@ export const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("Login Error:", error);
+        logger.error("user.login.error", {
+            action: "USER_LOGIN_ERROR",
+            error: error.message,
+            ip: req.ip
+        });
 
         return res.status(500).json({
             message: "Internal server error"
@@ -151,6 +199,12 @@ export const getProfile = async (req, res) => {
         });
 
     } catch (error) {
+        logger.error("user.profile.failed", {
+            action: "USER_PROFILE_FAILED",
+            userId: req.user?.id,
+            error: error.message
+        });
+
         return res.status(500).json({
             message: error.message
         });

@@ -2,20 +2,22 @@
 import mongoose from "mongoose";
 import Registration from "../model/Registration.js";
 import Event from "../model/Event.js";
+import logger from "../utils/logger.js";
+import createActivity from "../utils/activityLogger.js";
+
+const getUserId = (req) => req.user?.id || req.user?._id || null;
 
 // CREATE registration
 export const addRegistration = async (req, res) => {
     try {
         const { name, email, age, event } = req.body;
 
-        // Validate required fields
         if (!name || !email || age === undefined || !event) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
 
-        // Sanitize and normalize input
         const cleanName = String(name).trim();
         const cleanEmail = String(email).trim().toLowerCase();
         const cleanAge = Number(age);
@@ -59,19 +61,41 @@ export const addRegistration = async (req, res) => {
             event
         });
 
+        logger.info("registration.created", {
+            action: "CREATE_REGISTRATION",
+            registrationId: registration._id,
+            eventId: existingEvent._id,
+            email: cleanEmail,
+            userId: getUserId(req) || "guest",
+            ip: req.ip
+        });
+
+        await createActivity({
+            userId: getUserId(req),
+            action: "EVENT_REGISTERED",
+            description: `${cleanName} registered for event: ${existingEvent.title}`,
+            entityId: registration._id,
+            entityType: "Registration"
+        }).catch(() => {});
+
         return res.status(201).json({
             message: "Registration created successfully",
             data: registration
         });
 
     } catch (error) {
+        logger.error("registration.creation.failed", {
+            action: "CREATE_REGISTRATION_FAILED",
+            error: error.message,
+            userId: getUserId(req) || "guest"
+        });
+
         return res.status(500).json({
             message: "Failed to create registration",
             error: error.message
         });
     }
 };
-
 
 // READ all registrations
 export const getRegistrations = async (req, res) => {
@@ -91,7 +115,6 @@ export const getRegistrations = async (req, res) => {
         });
     }
 };
-
 
 // READ one registration
 export const getRegistrationById = async (req, res) => {
@@ -124,7 +147,6 @@ export const getRegistrationById = async (req, res) => {
         });
     }
 };
-
 
 // UPDATE registration
 export const updateRegistration = async (req, res) => {
@@ -175,8 +197,11 @@ export const updateRegistration = async (req, res) => {
         if (updates.age !== undefined) {
             updates.age = Number(updates.age);
 
-            if (!Number.isInteger(updates.age) ||
-                updates.age < 18 || updates.age > 60) {
+            if (
+                !Number.isInteger(updates.age) ||
+                updates.age < 18 ||
+                updates.age > 60
+            ) {
                 return res.status(400).json({
                     message: "Age must be between 18 and 60"
                 });
@@ -211,12 +236,33 @@ export const updateRegistration = async (req, res) => {
             });
         }
 
+        logger.info("registration.updated", {
+            action: "UPDATE_REGISTRATION",
+            registrationId: registration._id,
+            userId: getUserId(req) || "guest",
+            ip: req.ip
+        });
+
+        await createActivity({
+            userId: getUserId(req),
+            action: "REGISTRATION_UPDATED",
+            description: `Updated registration for event: ${registration.event?.title || "Unknown event"}`,
+            entityId: registration._id,
+            entityType: "Registration"
+        }).catch(() => {});
+
         return res.status(200).json({
             message: "Registration updated successfully",
             data: registration
         });
 
     } catch (error) {
+        logger.error("registration.update.failed", {
+            action: "UPDATE_REGISTRATION_FAILED",
+            error: error.message,
+            userId: getUserId(req) || "guest"
+        });
+
         return res.status(500).json({
             message: "Failed to update registration",
             error: error.message
@@ -224,8 +270,7 @@ export const updateRegistration = async (req, res) => {
     }
 };
 
-
-// DELETE registration
+// DELETE registration (cancellation)
 export const deleteRegistration = async (req, res) => {
     try {
         const { id } = req.params;
@@ -236,7 +281,7 @@ export const deleteRegistration = async (req, res) => {
             });
         }
 
-        const registration = await Registration.findByIdAndDelete(id);
+        const registration = await Registration.findById(id);
 
         if (!registration) {
             return res.status(404).json({
@@ -244,11 +289,37 @@ export const deleteRegistration = async (req, res) => {
             });
         }
 
+        const event = await Event.findById(registration.event);
+
+        await Registration.findByIdAndDelete(id);
+
+        logger.info("registration.deleted", {
+            action: "DELETE_REGISTRATION",
+            registrationId: registration._id,
+            eventId: registration.event,
+            userId: getUserId(req) || "guest",
+            ip: req.ip
+        });
+
+        await createActivity({
+            userId: getUserId(req),
+            action: "REGISTRATION_CANCELLED",
+            description: `${registration.name} cancelled registration for event: ${event?.title || "Unknown event"}`,
+            entityId: registration._id,
+            entityType: "Registration"
+        }).catch(() => {});
+
         return res.status(200).json({
             message: "Registration deleted successfully"
         });
 
     } catch (error) {
+        logger.error("registration.deletion.failed", {
+            action: "DELETE_REGISTRATION_FAILED",
+            error: error.message,
+            userId: getUserId(req) || "guest"
+        });
+
         return res.status(500).json({
             message: "Failed to delete registration",
             error: error.message
