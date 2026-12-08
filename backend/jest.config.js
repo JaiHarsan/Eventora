@@ -1,5 +1,5 @@
 export default {
     testEnvironment : "node",
-    testMatch : ["**/tests/**/*.test.js"],
+    testMatch : ["**/test/**/*.test.js"],
     transform : {}
 }
