@@ -26,3 +26,14 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+node_module/
+.env
+.env.*
+!/env.example
+dist/
+coverage/
+logs/
+uploads/
+.vercel/
