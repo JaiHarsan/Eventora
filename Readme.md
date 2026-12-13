@@ -359,19 +359,7 @@ coverage/
 
 ---
 
-## 📸 Screenshots
 
-Screenshots of the application will be added here.
-
-| Landing Page | Explore Events |
-|---|---|
-| Add landing page screenshot | Add explore page screenshot |
-
-| Dashboard | AI Summarizer |
-|---|---|
-| Add dashboard screenshot | Add AI summarizer screenshot |
-
----
 
 ## 🛣️ Future Improvements
 
