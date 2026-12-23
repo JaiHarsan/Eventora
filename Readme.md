@@ -1,6 +1,6 @@
 
 # 🎟️ Eventora — Discover Events. Create Memories.
-
+  
 <p align="center">
   <strong>A modern MERN-stack event discovery and management platform.</strong>
   <br/>
