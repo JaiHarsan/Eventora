@@ -10,7 +10,7 @@ import createNotification from "../utils/notificationService.js";
 const getUserId = (req) => req.user?.id || req.user?._id || null;
 
 // Get all events
-export const getEvents = async (req, res) => {
+export const getEvents = async (req, res) => {  
     try {
         const events = await Event.find();
 
