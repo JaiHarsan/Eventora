@@ -5,7 +5,7 @@
   
 <p align="center">
   <strong>A modern MERN-stack event discovery and management platform.</strong>
-  <br/>
+  <br/> 
   Discover events, manage your activities, connect with communities, and explore smarter event experiences.
 </p>
 
