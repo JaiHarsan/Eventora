@@ -9,7 +9,7 @@ import { registrationSchema } from "@/schemas/registrationSchema";
 
 import { Input } from "@/component/ui/input";
 import { Label } from "@/component/ui/label";
-import { Button } from "@/component/ui/button";
+import { Button } from "@/component/ui/button";     
 
 export function EventRegistrationForm() {
     const [successMessage, setSuccessMessage] = useState("");
